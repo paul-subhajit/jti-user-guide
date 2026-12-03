@@ -539,7 +539,7 @@
 <!-- ══════════════════════════════════════════════════════
      HOME PAGE
      (Overview + Dashboard purpose + Architecture + Why
-      + 6 KPI cards all in one page)
+      + KPI cards all in one page)
 ══════════════════════════════════════════════════════ -->
 <div class="view active" id="view-home">
   <div class="page">
@@ -552,7 +552,7 @@
         <p>A reference for the JTI Profile Cleansing KPI user guide and data quality KPI framework - covering dashboard purpose, system architecture, KPI definitions, calculation logic, market scope, and implementation notes across 28 markets.</p>
         <div>
           <span class="pill">Profile Cleansing</span>
-          <span class="pill">6 KPI - Old Global Data Model</span>
+          <span class="pill">7 KPI - Old Global Data Model</span>
           <span class="pill">4 KPI - New Global Data Model</span>
           <span class="pill">Platforms - OneTrust, EVO, CDP</span>
           <span class="pill">28 Markets</span>
@@ -877,7 +877,7 @@
           cdp:         { icon:'🗄', bg:'#2b6cb0', group:'Middle Layer', title:'CDP – Middle Layer (CosmosDB)', desc:'Customer Data Platform on Azure CosmosDB. Receives three streams: (1) Order/Product data from EES, (2) Unified consumer profiles from EVO, and (3) Consent data from OneTrust. Consolidates all streams before Treasure Data ingestion.' },
           l0:          { icon:'①', bg:'#0f3d2e', group:'Treasure Data', title:'L0 Layer – Raw Ingestion', desc:'Raw data landing zone. Data from CDP arrives exactly as-is with no transformations. Serves as the immutable audit baseline for all downstream processing and KPI logic.' },
           stg:         { icon:'②', bg:'#1a5c3a', group:'Treasure Data', title:'STG Layer – Staging', desc:'Staging layer for structural validation and format standardisation. Old GDM KPI 6 (Consent Integration) references db_stg_harmonization_[mkt].onetrust_consents at this layer to check consent integration.' },
-          l1:          { icon:'③', bg:'#1f7a1f', group:'Treasure Data', title:'L1 Layer – Harmonization', desc:'Primary KPI execution layer. Four Old GDM KPIs run here: KPI 1 (Duplicate Profiles), KPI 2 (Potential Invalid Phone Format), KPI 4 (Test Profiles), KPI 5 (Orphan Profiles). Database: db_l1_harmonization_[mkt].' },
+          l1:          { icon:'③', bg:'#1f7a1f', group:'Treasure Data', title:'L1 Layer – Harmonization', desc:'Primary KPI execution layer. Five Old GDM KPIs run here: KPI 1 (Duplicate Profiles), KPI 2 (Potential Invalid Phone Format), KPI 4 (Test Profiles), KPI 5 (Orphan Profiles), KPI 7 (Invalid Age). Database: db_l1_harmonization_[mkt].' },
           l2:          { icon:'④', bg:'#2f9e44', group:'Treasure Data', title:'L2 Layer – Unification', desc:'Final unified profile layer. Old GDM KPI 3 (Profile Contactability, incl. Orphan & DI) executes here using db_l2_unification_[mkt]. Cleansed L2 profiles flow to ACS for campaign activation.' },
           acs_node:    { icon:'📡', bg:'#0f3d2e', group:'Output', title:'ACS – Adobe Campaign Standard', desc:'Campaign execution platform receiving cleansed L2 profiles for targeted SMS, email, and multi-channel marketing communications.' },
         };
@@ -952,7 +952,7 @@
 
       <div class="kpi-group-head old">
         <span class="kgh-title">Old Global Data Model</span>
-        <span class="kgh-count">6 KPIs</span>
+        <span class="kgh-count">7 KPIs</span>
         <span class="kgh-sub">Markets not yet migrated to GDM</span>
       </div>
       <div class="kpi-grid">
@@ -1041,6 +1041,20 @@
           <div class="kpi-arrow">View full definition →</div>
         </div>
 
+        <div class="kpi-card" onclick="navigate('kpi8')">
+          <div class="kpi-card-top">
+            <div class="kpi-num-badge">7</div>
+            <h3>Invalid Age</h3>
+          </div>
+          <p>Profiles with a potentially invalid age — under the market's minimum legal age, over 100, or a date of birth later than the account creation date.</p>
+          <div class="kpi-meta-row">
+            <span class="kpi-tag">Count</span>
+            <span class="kpi-tag">Monthly</span>
+            <span class="kpi-tag">L1 + EVO</span>
+          </div>
+          <div class="kpi-arrow">View full definition →</div>
+        </div>
+
       </div>
 
       <div class="kpi-group-head new">
@@ -1109,7 +1123,7 @@
       </div>
     </div>
 
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1184,7 +1198,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1295,7 +1309,7 @@
             <tr><td><span class="code-badge">SI</span> Slovenia</td><td><code>00386</code></td><td style="text-align:center">8</td><td style="text-align:center">13</td><td><span style="color:#9ca3af;font-size:0.82rem">N/A</span></td></tr>
             <tr><td><span class="code-badge">SK</span> Slovakia</td><td><code>00421</code></td><td style="text-align:center">9</td><td style="text-align:center">14</td><td style="font-size:0.82rem">First digit after prefix must be 9</td></tr>
             <tr><td><span class="code-badge">TW</span> Taiwan</td><td><code>00886</code></td><td style="text-align:center">9</td><td style="text-align:center">14</td><td style="font-size:0.82rem">Valid ranges 090–098; leading 0 dropped in international format</td></tr>
-            <tr><td><span class="code-badge">UA</span> Ukraine</td><td><code>00380</code></td><td style="text-align:center">9</td><td style="text-align:center">14</td><td style="font-size:0.82rem">Must start with 67 (format: 0038067XXXXXXX)</td></tr>
+            <tr><td><span class="code-badge">UA</span> Ukraine</td><td><code>00380</code></td><td style="text-align:center">9</td><td style="text-align:center">14</td><td style="font-size:0.82rem">Must start with a valid code after the prefix:<br>Mobile: 50, 63, 66, 67, 68, 73, 79, 9x (90–99) → +380 50 XXX XXXX<br>VoIP: 89x → +380 89x XXX XXX<br>(format: 00380 + 9 digits, e.g. 0038067XXXXXXX)</td></tr>
             <tr><td><span class="code-badge">UK</span> United Kingdom</td><td><code>0044</code></td><td style="text-align:center">10</td><td style="text-align:center">14</td><td style="font-size:0.82rem">First digit after prefix must be 7 (format: 0044 7xxx xxx xxx)</td></tr>
           </tbody>
         </table>
@@ -1303,7 +1317,7 @@
     </div>
 
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1433,7 +1447,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1512,7 +1526,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1587,10 +1601,138 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
+
+<!-- ══════════════════════════════════════════════════════
+     OLD GDM KPI 7 — INVALID AGE  (view-kpi8)
+══════════════════════════════════════════════════════ -->
+<div class="view" id="view-kpi8">
+  <div class="page">
+    <div class="kpi-jump-bar"></div>
+    <div class="kpi-detail-header">
+      <div>
+        <div class="badge"></div>
+        <h2>Invalid Age</h2>
+        <p>Calculates the distinct profiles with potentially invalid ages, based on market-specific legal age requirements and date-of-birth validation — profiles under the minimum legal age (today or at account creation), aged over 100, or with a date of birth later than the account creation date.</p>
+      </div>
+    </div>
+    <div class="kpi-meta-boxes">
+      <div class="meta-box"><strong>Unit</strong><span>Count</span></div>
+      <div class="meta-box"><strong>Frequency</strong><span>Monthly</span></div>
+      <div class="meta-box"><strong>Primary Database</strong><span>db_l1_harmonization_[mkt]</span></div>
+      <div class="meta-box"><strong>Supporting Source</strong><span>EVO extracts (CAS, OLA)</span></div>
+    </div>
+    <div class="two-col">
+      <div class="detail-panel">
+        <h4>What the query does</h4>
+        <p style="font-size:0.9rem;margin-bottom:12px">Builds the set of in-scope CDP profiles per legacy source system (CAS, OLA and direct ingestion), keeping only profiles that still exist in EVO. For every profile with a date of birth it works out the age in completed years — both today and on the day the account was created — and flags the profile if the age breaks the market's minimum legal age, is over 100, or the date of birth falls after the account creation date. Each flagged profile gets one reason. Results are stored per market and report month.</p>
+        <h4>Result fields</h4>
+        <ul class="ul-list">
+          <li>uuid — CDP profile ID</li>
+          <li>legacy_system — source system (CAS, OLA, Ambassador, One to One)</li>
+          <li>account_creation_date</li>
+          <li>date_of_birth</li>
+          <li>age_as_of_today</li>
+          <li>age_as_of_creation_date</li>
+          <li>invalid_reason — why the profile was flagged</li>
+          <li>reporting_date — date the KPI was run</li>
+          <li>market, report_month, report_run_ts</li>
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <div class="ktab-wrap">
+          <div class="ktab-bar">
+            <button class="ktab kactive" onclick="kTab(this,'k8-calc')">Calculation Logic</button>
+            <button class="ktab" onclick="kTab(this,'k8-meta')">Metadata</button>
+          </div>
+          <div class="ktab-pane" id="k8-calc">
+            <div class="kcalc-formula">KPI value = Count of distinct profiles with an invalid age</div>
+            <ol class="kcalc-steps">
+              <li><span class="kcalc-step-num">1</span><span class="kcalc-step-txt">Load CDP profiles from <code>db_l1_harmonization_[mkt].profile</code> and the market's EVO extracts (CAS consumers, OLA leads).</span></li>
+              <li><span class="kcalc-step-num">2</span><span class="kcalc-step-txt">Build the in-scope population by source system, keeping only EVO records whose email is not anonymised:
+                <br>• <strong>CAS</strong> — profile ID exists in EVO CAS consumers.
+                <br>• <strong>OLA</strong> — profile ID exists in EVO OLA leads, and neither the email nor the profile ID is also held as a CAS profile.
+                <br>• <strong>Direct ingestion</strong> (Ambassador, One to One) — email does not exist under any other source system.</span></li>
+              <li><span class="kcalc-step-num">3</span><span class="kcalc-step-txt">Combine the three groups, remove duplicates and exclude inbucket test-mailbox accounts.</span></li>
+              <li><span class="kcalc-step-num">4</span><span class="kcalc-step-txt">Keep only profiles with a date of birth. The reporting date is the date the KPI runs.</span></li>
+              <li><span class="kcalc-step-num">5</span><span class="kcalc-step-txt">Calculate the age in completed years (birthday-aware) twice: <strong>as of today</strong> and <strong>as of the account creation date</strong>.</span></li>
+              <li><span class="kcalc-step-num">6</span><span class="kcalc-step-txt">Flag the profile if <strong>any</strong> check fails: age over 100 (today or at creation), date of birth after the account creation date, or age below the market's minimum legal age (today or at creation).</span></li>
+              <li><span class="kcalc-step-num">7</span><span class="kcalc-step-txt">Give each flagged profile one <code>invalid_reason</code>, checked in this order: over 100 at creation → over 100 today → date of birth after creation → under legal age today → underage at creation.</span></li>
+              <li><span class="kcalc-step-num">8</span><span class="kcalc-step-txt">Count the distinct flagged profiles → <strong>KPI value</strong>. The result is written per market and report month, replacing any earlier run for the same period.</span></li>
+            </ol>
+            <div class="kcalc-note">A profile that fails several checks is counted once, under the first reason in the order above. Profiles without a date of birth are not checked. The KPI only runs for markets with a minimum legal age defined.</div>
+          </div>
+          <div class="ktab-pane" id="k8-meta" style="display:none">
+            <div class="kmeta-row"><span class="kmeta-label">Measure</span><span class="kmeta-val">Distinct uuid with an invalid age</span></div>
+            <div class="kmeta-row"><span class="kmeta-label">Scope</span><span class="kmeta-val">L1 profiles with a date of birth, still present in EVO (CAS, OLA) plus direct-ingestion-only profiles</span></div>
+            <div class="kmeta-row"><span class="kmeta-label">Unit</span><span class="kmeta-val">Count</span></div>
+            <div class="kmeta-row"><span class="kmeta-label">Frequency</span><span class="kmeta-val">Monthly</span></div>
+            <div class="kmeta-row"><span class="kmeta-label">Primary DB</span><span class="kmeta-val">db_l1_harmonization_[mkt].profile</span></div>
+            <div class="kmeta-row"><span class="kmeta-label">Supporting Source</span><span class="kmeta-val">EVO extracts: CAS consumers, OLA leads</span></div>
+            <div class="kmeta-row"><span class="kmeta-label">Output</span><span class="kmeta-val">invalid_age_kpi (partitioned by market, report_month)</span></div>
+            <div style="margin-top:10px;font-size:0.8rem;font-weight:700;color:var(--jti-dark)">Key Fields</div>
+            <div class="kmeta-fields">
+              <span class="kmeta-field">profile.id_profile</span>
+              <span class="kmeta-field">profile.email</span>
+              <span class="kmeta-field">profile.legacy_system</span>
+              <span class="kmeta-field">profile.date_of_birth_ts</span>
+              <span class="kmeta-field">profile.date_created_ts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- INVALID AGE DEFINITIONS -->
+    <div class="detail-panel" style="margin-top:24px">
+      <h4 style="margin-bottom:4px">Invalid Age Categories</h4>
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:14px">Ages are in completed years. "Legal age" is the market's minimum legal age (table below).</p>
+      <div style="overflow-x:auto">
+        <table class="tbl" style="min-width:700px">
+          <thead>
+            <tr>
+              <th style="min-width:170px">Category</th>
+              <th>Rule</th>
+              <th style="min-width:200px">invalid_reason</th>
+              <th style="min-width:180px">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Under Legal Age</strong></td><td>Below the minimum legal age today</td><td><code>under_min_age_today</code></td><td>Age 16, legal age 18</td></tr>
+            <tr><td><strong>Underage at Creation</strong></td><td>Below the legal age when the profile was created</td><td><code>under_min_age_at_creation</code></td><td>Age 17 at sign-up, legal age 18</td></tr>
+            <tr><td><strong>Age Over 100</strong></td><td>Age exceeds 100 years, either today or at profile creation</td><td><code>age_as_of_today_over_100</code><br><code>age_as_of_creation_date_over_100</code></td><td>Age 102 when the account was created</td></tr>
+            <tr><td><strong>Invalid DOB</strong></td><td>Date of birth is later than the account creation date</td><td><code>dob_after_account_creation</code></td><td>Born after the account was opened</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- MINIMUM LEGAL AGE TABLE -->
+    <div class="detail-panel" style="margin-top:24px">
+      <h4 style="margin-bottom:4px">Minimum Legal Age — All 28 Markets</h4>
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:14px">Minimum legal smoking age used by the KPI for each market.</p>
+      <div style="overflow-x:auto">
+        <table class="tbl" style="min-width:500px">
+          <thead>
+            <tr>
+              <th style="min-width:120px;text-align:center">Minimum age</th>
+              <th>Markets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:center"><strong>18</strong></td><td>AE, AZ, CH, CZ, CZ_NORDIC, DE, ES, GR, HR, HU, IT, JO, LT, ME, MY, PH, PL, PT, RO, RS, SI, SK, UA, UK</td></tr>
+            <tr><td style="text-align:center"><strong>19</strong></td><td>KR</td></tr>
+            <tr><td style="text-align:center"><strong>20</strong></td><td>LV, TW</td></tr>
+            <tr><td style="text-align:center"><strong>21</strong></td><td>KZ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="kpi-nav-row"></div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════════════════
      OLD GDM KPI 3 — PROFILE CONTACTABILITY  (view-kpi7)
@@ -1665,7 +1807,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1752,7 +1894,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1838,7 +1980,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -1940,7 +2082,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -2043,7 +2185,7 @@
       </div>
     </div>
     <div class="kpi-nav-row"></div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -2104,7 +2246,7 @@
         Each KPI query uses a canonical market list so every market always appears in KPI output — even when the gap count is zero. This prevents silent omission of markets with no active data quality issues.
       </div>
     </div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -2129,6 +2271,42 @@
       <div class="note" style="margin-top:20px">
         <strong>Reminder — database naming convention</strong>
         All databases follow the pattern <code style="background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px">[db_name]_[market_code]</code> (e.g., <code style="background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px">db_l1_harmonization_de</code>). Market codes must match exactly as listed in the Market Codes reference.
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">
+        <div class="icon">&#128202;</div>
+        <h2>Initial Dataset per KPI</h2>
+      </div>
+      <style>
+        .yn { text-align:center; font-weight:700; }
+        .yn-y { color:#1f7a1f; }
+        .yn-n { color:#9ca3af; }
+      </style>
+      <p style="font-size:0.93rem;color:#374151;margin-bottom:12px">For each KPI, the calculation starts from an initial dataset of profiles. The total count of that KPI (the denominator used to express the KPI as a percentage over the total) is derived from this initial dataset, so it only counts the profile categories included in it. These totals are exposed through the <code>total_count_for_kpi</code> view and loaded into the <code>total_profile_kpi</code> table, with one count column per KPI.</p>
+      <p style="font-size:0.93rem;color:#374151;margin-bottom:12px">The table below shows, for each KPI, which profile categories are included (<strong>Y</strong>) or excluded (<strong>N</strong>) from its initial dataset:</p>
+      <div style="overflow-x:auto">
+      <table class="mkt-tbl" style="min-width:760px">
+        <thead>
+          <tr>
+            <th>KPI</th>
+            <th style="text-align:center;width:60px">CAS</th>
+            <th style="text-align:center;width:60px">OLA</th>
+            <th style="text-align:center;width:60px">SNP</th>
+            <th style="text-align:center;width:80px">Orphans</th>
+            <th style="text-align:center;width:60px">Test</th>
+            <th style="text-align:center;width:120px">Direct Ingestion</th>
+            <th style="width:240px">Total Count Measure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Duplicate Profiles</strong></td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-n">N</td><td class="yn yn-n">N</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td><code>total_profiles_duplicate_kpi</code></td></tr>
+          <tr><td><strong>Potential Invalid Phone Format</strong></td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-n">N</td><td class="yn yn-n">N</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td><code>total_profiles_phone_kpi</code></td></tr>
+          <tr><td><strong>Test Profiles</strong></td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-n">N</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td><code>total_profiles_test_kpi</code></td></tr>
+          <tr><td><strong>Orphan Profiles</strong></td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-n">N</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td><code>total_profiles_orphan_kpi</code></td></tr>
+          <tr><td><strong>Profile Contactability</strong></td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td class="yn yn-y">Y</td><td><span style="color:#9ca3af">—</span></td></tr>
+        </tbody>
+      </table>
       </div>
     </div>
     <div class="section">
@@ -2166,7 +2344,7 @@
         The remaining 23 markets stay on the Old GDM KPIs until their cut-off date. Update this table as each market migrates.
       </div>
     </div>
-    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.1</div>
+    <div class="footer">Prepared for the JTI Profile Cleansing KPI Project &nbsp;•&nbsp; Version 1.2</div>
   </div>
 </div>
 
@@ -2187,6 +2365,7 @@
       { key: 'kpi3', name: 'Test Profiles' },
       { key: 'kpi5', name: 'Orphan Profiles' },
       { key: 'kpi6', name: 'Consent Integration' },
+      { key: 'kpi8', name: 'Invalid Age' },
     ]},
     { id: 'new', title: 'New Global Data Model', short: 'New GDM', items: [
       { key: 'gdm1', name: 'Profile Contactability GDM' },
